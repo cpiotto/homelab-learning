@@ -1,5 +1,14 @@
 # Homelab Learning
 
+## ESP32 Xiaozhi CPU and GPU temperature monitoring — 28 November 2026
+
+- Extended the existing FastMCP bridge with `get_desktop_status`, querying custom Windows Exporter temperature metrics through Prometheus.
+- Validated CPU and GPU readings of 37 °C and 33 °C respectively, and confirmed five spoken tests including DNS and server availability regression checks.
+- Reused existing hardware, monitoring infrastructure and Python dependencies.
+- **Scope:** Core temperature monitoring complete; sensor freshness, desktop shutdown and failure-path tests remain outstanding.
+
+[Read the implementation, test evidence and rollback procedure](docs/xiaozhi-esp32-mcp-desktop-2026-11-28.md)
+
 ## ESP32 Xiaozhi voice-driven Prometheus monitoring — 26 November 2026
 
 - Extended the existing FastMCP bridge on `ansible01` with a read-only `check_servers` tool using Python's standard library and the Prometheus HTTP API.
