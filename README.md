@@ -1,5 +1,14 @@
 # Homelab Learning
 
+## ESP32 Xiaozhi voice-driven Wi-Fi analyser — 3 December 2026
+
+- Built Xiaozhi v2.4.2 for the Spotpear ESP32-S3 using ESP-IDF 6.0.1 and added a native MCP Wi-Fi scanning tool.
+- Preserved the original application in OTA 0 and deployed the custom firmware to OTA 1 after comparing partition tables and checking image integrity.
+- Diagnosed a shared Wi-Fi scan-result conflict, applied a local dependency override and validated an initial spoken scan (20 APs detected, 10 returned).
+- **Scope:** V0.1 prototype; graphical interface, repeated scans, reconnection, regression tests and rollback validation remain outstanding.
+
+[Read the Wi-Fi analyser implementation, troubleshooting and test evidence](docs/xiaozhi-esp32-wifi-analyzer-2026-12-03.md)
+
 ## ESP32 Xiaozhi CPU and GPU temperature monitoring — 28 November 2026
 
 - Extended the existing FastMCP bridge with `get_desktop_status`, querying custom Windows Exporter temperature metrics through Prometheus.
