@@ -1,5 +1,15 @@
 # Homelab Learning
 
+## NAS service preparation — 6 December 2026
+
+- Provisioned unprivileged Debian 13 LXC 205 `nas01` on `pve3080` using existing SSD storage and resources, without modifying the validated HDD.
+- Configured authenticated Samba sharing, Linux ownership and permissions, IPv4 access rules and DHCP reservation at `192.168.1.211`.
+- Validated Windows file creation, writing, server-side reading and deletion, SMB 3.1.1 with share signing, and denial of anonymous access.
+- Confirmed container reboot recovery and resolved inherited locale warnings by generating both British and US UTF-8 locales without changing the host.
+- **Scope:** Temporary SSD-backed service validated; permanent redundant HDD storage, host reboot recovery, encryption policy and external/IPv6 access restrictions remain outstanding.
+
+[Read the NAS service preparation and Samba validation case study](docs/nas-samba-preparation-2026-12-06.md)
+
 ## NAS storage validation — 6 December 2026
 
 - Resolved a USB 2.0 bottleneck by moving the dual-bay enclosure to a 5 Gbit/s UAS connection on `pve3080`.
