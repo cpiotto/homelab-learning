@@ -1,5 +1,14 @@
 # Homelab Learning
 
+## NAS storage validation — 6 December 2026
+
+- Resolved a USB 2.0 bottleneck by moving the dual-bay enclosure to a 5 Gbit/s UAS connection on `pve3080`.
+- Investigated interrupted foreground and nohup scans; completed a read-only 4 TB surface scan using a transient systemd service in 6 h 57 min 32 s, with zero bad blocks.
+- Verified stable critical SMART attributes before and after the scan; identified a mismatched supplied drive and requested replacement.
+- **Scope:** One ST4000VX016 accepted for the next stage; full write integrity, dual-drive operation, redundancy and recovery remain unverified. USB SMART log access is limited.
+
+[Read the NAS storage validation and troubleshooting case study](docs/nas-hdd-validation-2026-12-06.md)
+
 ## ESP32 Xiaozhi voice-driven Wi-Fi analyser — 3 December 2026
 
 - Built Xiaozhi v2.4.2 for the Spotpear ESP32-S3 using ESP-IDF 6.0.1 and added a native MCP Wi-Fi scanning tool.
