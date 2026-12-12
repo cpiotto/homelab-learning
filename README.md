@@ -1,5 +1,16 @@
 # Homelab Learning
 
+## NAS deployment — 12 December 2026
+
+- Independently validated both 4 TB Seagate SkyHawk drives with full read-only surface scans and stable critical SMART counters.
+- Implemented 2 TB of mirrored RAID 1 storage plus two independent 2 TB volumes using mdadm, ext4, UUID mounts and unprivileged LXC bind mounts.
+- Configured systemd mount dependencies to prevent accidental SSD fallback, and authenticated Samba shares with separate personal directories and least-privilege access.
+- Verified initial Windows access and selected family SMB permissions, including denied Storage access and denied Media writes.
+- Recorded temperatures of 34 °C on both drives during RAID synchronisation with external cooling.
+- **Scope:** Operational implementation; last observed RAID resync 57.7%. Final account isolation, host recovery, backup/restore and monitoring remain outstanding.
+
+[Read the NAS deployment and family access validation case study](docs/nas-raid1-family-storage-2026-12-12.md)
+
 ## NAS service preparation — 6 December 2026
 
 - Provisioned unprivileged Debian 13 LXC 205 `nas01` on `pve3080` using existing SSD storage and resources, without modifying the validated HDD.
@@ -193,6 +204,7 @@ This repository documents my practical learning journey with Linux, networking, 
 - Infrastructure / monitoring node
 - Hosts LXC 200 `monitor01` for Prometheus, Grafana and Uptime Kuma
 - Hosts LXC 201 `dns01` for BIND9 internal DNS
+- Hosts LXC 205 `nas01` for authenticated Samba storage (hybrid RAID 1 and independent volumes)
 
 ### Additional node - Dell OptiPlex 3080 Micro (`pve3080b`)
 
