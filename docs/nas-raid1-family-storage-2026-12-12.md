@@ -3,6 +3,8 @@
 **Date:** 12 December 2026  
 **Status:** Operational implementation; initial RAID synchronisation and final acceptance tests outstanding.
 
+**Follow-up (13 December):** This document preserves the deployment-day state. See [NAS V1 operational validation, recovery and monitoring](nas-v1-validation-backup-monitoring-2026-12-13.md) for completed tests, remaining limitations and current status.
+
 ## Objective
 
 Deploy permanent network storage using existing Proxmox infrastructure and two independently validated 4 TB drives. Protect important family data with mirroring while retaining additional capacity for replaceable data. Apply least-privilege SMB access and document evidence rather than treating installation as completion.
