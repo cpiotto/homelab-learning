@@ -1,5 +1,16 @@
 # Homelab Learning
 
+## NAS V1 — operational validation, recovery and monitoring — 13 December 2026
+
+- Completed RAID 1 synchronisation, confirmed clean array and stable SMART attributes, and validated host reboot and fail-closed mount protection.
+- Validated representative family SMB permissions and private-directory isolation; retired the temporary SSD share.
+- Backed up CT 205 to the separate Lenovo NFS host and verified isolated restore and Samba authentication; separately tested Family data recovery with SHA-256 and numeric ownership checks.
+- Implemented daily versioned rsync backups with seven-snapshot retention, mount and capacity safeguards, plus a verified host configuration archive.
+- Integrated automated SMART collection, native RAID metrics, backup age and an eleven-panel Grafana dashboard into the existing monitoring stack.
+- **Scope:** Core V1 operational validation complete. First scheduled family backup at 06:00 on 14 December is pending observation. Backup capacity is limited; Storage and Media are not backed up, and no off-site copy or physical RAID failover/rebuild test is claimed.
+
+[Read the NAS V1 acceptance, backup recovery and monitoring case study](docs/nas-v1-validation-backup-monitoring-2026-12-13.md)
+
 ## NAS deployment — 12 December 2026
 
 - Independently validated both 4 TB Seagate SkyHawk drives with full read-only surface scans and stable critical SMART counters.
@@ -7,7 +18,7 @@
 - Configured systemd mount dependencies to prevent accidental SSD fallback, and authenticated Samba shares with separate personal directories and least-privilege access.
 - Verified initial Windows access and selected family SMB permissions, including denied Storage access and denied Media writes.
 - Recorded temperatures of 34 °C on both drives during RAID synchronisation with external cooling.
-- **Scope:** Operational implementation; last observed RAID resync 57.7%. Final account isolation, host recovery, backup/restore and monitoring remain outstanding.
+- **Scope on 12 December:** Initial implementation; RAID resync then 57.7%. See the 13 December V1 case study above for subsequent validation.
 
 [Read the NAS deployment and family access validation case study](docs/nas-raid1-family-storage-2026-12-12.md)
 
@@ -309,10 +320,15 @@ Home Network
 │       │   ├── Uptime Kuma - port 3001
 │       │   ├── Grafana - port 3000
 │       │   └── Prometheus - port 9090
-│       └── LXC 201 - dns01 - 192.168.1.195
-│           ├── Debian 13
-│           ├── BIND9 - port 53
-│           └── Node Exporter - port 9100
+│       ├── LXC 201 - dns01 - 192.168.1.195
+│       │   ├── Debian 13
+│       │   ├── BIND9 - port 53
+│       │   └── Node Exporter - port 9100
+│       └── LXC 205 - nas01 - 192.168.1.211
+│           ├── Debian 13 / authenticated Samba
+│           ├── Family and Personal - 2 TB RAID 1
+│           ├── Storage and Media - two independent 2 TB volumes
+│           └── Separate Lenovo NFS backups (rootfs and Family data)
 │
 └── Additional node - Dell OptiPlex 3080 Micro
     └── pve3080b - Proxmox VE 9.2.21 - 192.168.1.167
