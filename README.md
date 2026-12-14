@@ -1,5 +1,14 @@
 # Homelab Learning
 
+## NAS V1 — client access, iOS troubleshooting and closure — 14 December 2026
+
+- Verified representative Samba access controls, private-directory isolation and collaboration between family accounts.
+- Confirmed the first scheduled 06:00 Family backup completed successfully; earlier sample and isolated container recovery tests remain documented below.
+- Diagnosed iOS Files read-only behaviour and OSStatus -61 without weakening permissions; enabled `fruit streams_xattr` and successfully transferred a photo from iPhone through the NAS to Windows.
+- Completed core V1 acceptance within the tested scope. Further family device onboarding, macOS validation and routine verification of the next container backup remain pending. Capacity and resilience limitations are explicitly documented.
+
+[Read the final NAS V1 client access and troubleshooting case study](docs/nas-v1-client-access-closure-2026-12-14.md)
+
 ## NAS V1 — operational validation, recovery and monitoring — 13 December 2026
 
 - Completed RAID 1 synchronisation, confirmed clean array and stable SMART attributes, and validated host reboot and fail-closed mount protection.
